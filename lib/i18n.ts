@@ -88,7 +88,6 @@ export const textos = {
       rankingIntro: "KeyCapital aparece en el ranking de Leaders League de banca de inversión en Chile.",
       cerrar: "Cerrar",
       cifraAnios: "Años en banca de inversión",
-      cifraTransacciones: "Transacciones asesoradas",
       cifraContinentes: "Continentes con socios de cobertura",
       cifraDesde: "Desde 2010",
       cifraIndependiente: "Equipo independiente",
@@ -105,8 +104,8 @@ export const textos = {
       manifiestoTitulo: "Acompañamos las decisiones que una empresa toma una sola vez.",
       manifiestoComo:
         "Somos una firma independiente, liderada por socios que dirigieron la banca de inversión de Banchile. Cada mandato lo llevan ellos, de la primera reunión al cierre, con total confidencialidad.",
-      manifiestoLogros: (n: number) =>
-        `Desde 2010 hemos asesorado ${n} transacciones: ventas de empresas familiares de 80 y 100 años, fusiones y financiamientos, con compradores de Chile, Francia, Suiza y Canadá. Leaders League nos distingue como firma muy recomendada en banca de inversión en Chile.`,
+      manifiestoLogros:
+        "Desde 2010 hemos asesorado ventas de empresas familiares de 80 y 100 años, fusiones y financiamientos, con compradores de Chile, Francia, Suiza y Canadá. Leaders League nos distingue como firma muy recomendada en banca de inversión en Chile.",
       manifiestoEnlace: "Conozca la firma",
       cierreEyebrow: "Contacto",
       cierreTitulo: "Toda conversación comienza en confidencialidad.",
@@ -115,14 +114,13 @@ export const textos = {
       redTitulo: "Desde Santiago, con compradores e inversionistas en todo el mundo.",
       redTexto:
         "Mediante alianzas con bancos de inversión en Perú, Colombia, Argentina, Brasil, México, Centroamérica, Estados Unidos, Europa y Asia, llevamos cada proceso a los compradores e inversionistas correctos, estén donde estén.",
-      redAliados: "Bancos aliados:",
+      redAliados: "Bancos de inversión aliados:",
       redAliadosLista: "Perú, Colombia, Argentina, Brasil, México, Centroamérica, Estados Unidos, Europa y Asia.",
       redCompradores: "Compradores en operaciones cerradas:",
       redCompradoresLista: "Francia, Suiza y Canadá.",
       y: "y",
       experienciaEyebrow: "Transacciones",
       recientes: "Transacciones recientes",
-      verLasTransacciones: (n: number) => `Ver las ${n} transacciones`,
       verTransaccionesDe: (nombre: string) => `Ver transacciones de ${nombre}`,
     },
     equipo: {
@@ -141,14 +139,14 @@ export const textos = {
       alcance: "Alcance",
       transacciones: "Transacciones",
       transaccionesTitulo: "Operaciones asesoradas",
-      verTodas: (n: number) => `Ver las ${n} transacciones de este tipo`,
+      verTodas: "Ver las transacciones de este tipo",
       otros: "Otros servicios",
     },
     experiencia: {
       eyebrow: "Transacciones",
       titulo: "Transacciones que dan confianza.",
-      bajada: (n: number) =>
-        `${n} transacciones asesoradas en venta y compra de empresas, financiamiento, reestructuración de pasivos y valoración.`,
+      bajada:
+        "Transacciones asesoradas en venta y compra de empresas, financiamiento, reestructuración de pasivos y valoración.",
       relacionadas: "Transacciones relacionadas",
       verToda: "Ver todas las transacciones",
       tipos: "Tipos de transacción",
@@ -221,7 +219,6 @@ export const textos = {
       rankingIntro: "KeyCapital is listed in the Leaders League investment banking ranking for Chile.",
       cerrar: "Close",
       cifraAnios: "Years in investment banking",
-      cifraTransacciones: "Transactions advised",
       cifraContinentes: "Continents with coverage partners",
       cifraDesde: "Since 2010",
       cifraIndependiente: "Independent team",
@@ -236,8 +233,8 @@ export const textos = {
       manifiestoTitulo: "We advise on the decisions a company makes only once.",
       manifiestoComo:
         "We are an independent firm, led by partners who ran Banchile's investment banking business. Every mandate is handled by them, from the first meeting to closing, in full confidence.",
-      manifiestoLogros: (n: number) =>
-        `Since 2010 we have advised on ${n} transactions: sales of 80- and 100-year-old family businesses, mergers and financings, with buyers from Chile, France, Switzerland and Canada. Leaders League ranks us as a highly recommended investment bank in Chile.`,
+      manifiestoLogros:
+        "Since 2010 we have advised on sales of 80- and 100-year-old family businesses, mergers and financings, with buyers from Chile, France, Switzerland and Canada. Leaders League ranks us as a highly recommended investment bank in Chile.",
       manifiestoEnlace: "About the firm",
       cierreEyebrow: "Contact",
       cierreTitulo: "Every conversation starts in confidence.",
@@ -253,7 +250,6 @@ export const textos = {
       y: "and",
       experienciaEyebrow: "Transactions",
       recientes: "Recent transactions",
-      verLasTransacciones: (n: number) => `View all ${n} transactions`,
       verTransaccionesDe: (nombre: string) => `View ${nombre} transactions`,
     },
     equipo: {
@@ -272,14 +268,14 @@ export const textos = {
       alcance: "Scope",
       transacciones: "Transactions",
       transaccionesTitulo: "Transactions advised",
-      verTodas: (n: number) => `View all ${n} transactions of this type`,
+      verTodas: "View transactions of this type",
       otros: "Other services",
     },
     experiencia: {
       eyebrow: "Transactions",
       titulo: "Transactions that build trust.",
-      bajada: (n: number) =>
-        `${n} transactions advised in the sale and purchase of companies, financing, debt restructuring and valuation.`,
+      bajada:
+        "Transactions advised in the sale and purchase of companies, financing, debt restructuring and valuation.",
       relacionadas: "Related transactions",
       verToda: "View all transactions",
       tipos: "Transaction types",

@@ -70,7 +70,6 @@ export function DealExplorerView({
         aria-label={t.tipos}
       >
         {categorias.map((c) => {
-          const total = transacciones.filter((t) => t.categoria === c.id).length;
           const esActiva = c.id === activa;
           return (
             <Link
@@ -83,7 +82,6 @@ export function DealExplorerView({
               }`}
             >
               <span className="font-display text-lg md:text-2xl">{c.label}</span>
-              <span className="text-xs tabular-nums text-ink/40">{total}</span>
             </Link>
           );
         })}

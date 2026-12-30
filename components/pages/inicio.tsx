@@ -22,7 +22,6 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
   const recientes = [...transacciones].sort((a, b) => b.anio - a.anio).slice(0, 6);
   const cifras = [
     { valor: "+30", label: t.cifraAnios },
-    { valor: `${transacciones.length}`, label: t.cifraTransacciones },
     { valor: "4", label: t.cifraContinentes },
     { valor: t.cifraDesde, label: t.cifraIndependiente },
   ];
@@ -91,7 +90,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
         </div>
 
         <div className="entrada entrada-5 border-t border-white/10">
-          <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 px-6 md:grid-cols-4 md:gap-x-0 lg:px-10">
+          <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 px-6 md:grid-cols-3 md:gap-x-0 lg:px-10">
             {cifras.map((c, i) => (
               <div
                 key={c.label}
@@ -135,8 +134,8 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
             </div>
             <Link
               href={experiencia}
-              aria-label={t.verLasTransacciones(transacciones.length)}
-              title={t.verLasTransacciones(transacciones.length)}
+              aria-label={t.verTransacciones}
+              title={t.verTransacciones}
               className="inline-flex w-fit text-ink transition-transform hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-brand"
             >
               <Flecha />
@@ -163,7 +162,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
             </p>
             <div className="lg:col-span-4">
               <p className="text-lg leading-relaxed text-pretty text-ink/80">
-                {t.manifiestoLogros(transacciones.length)}
+                {t.manifiestoLogros}
               </p>
               <div className="mt-10">
                 <EnlaceRaya href={paginaEquipo}>{t.manifiestoEnlace}</EnlaceRaya>

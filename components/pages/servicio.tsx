@@ -75,8 +75,8 @@ export function ServicioPage({ idioma, id }: { idioma: Idioma; id: ServicioId })
               </div>
               <Link
                 href={verTodas}
-                aria-label={t.verTodas(delTipo.length)}
-                title={t.verTodas(delTipo.length)}
+                aria-label={t.verTodas}
+                title={t.verTodas}
                 className="inline-flex w-fit text-ink transition-transform hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-brand"
               >
                 <Flecha />
