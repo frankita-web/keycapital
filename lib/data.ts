@@ -124,9 +124,15 @@ export const pilares: Pilar[] = [
 export const ranking = {
   categoria: "Muy recomendado",
   organizacion: "Leaders League",
+  /** Firma y persona, tal como aparecen en el ranking. */
+  firma: "Key Capital Chile",
+  persona: "Cristián Mandiola Silva",
   anio: 2027,
   detalle: "Banco de inversión · Fusiones y adquisiciones · Firmas locales · Chile",
-  url: "https://www.leadersleague.com/es/rankings/fusiones-y-adquisiciones-firmas-locales-banco-de-inversion-chile-2027",
+  area: "Banco de inversión · Chile",
+  especialidad: "Fusiones y adquisiciones",
+  segmento: "Firmas locales",
+  url: "https://www.leadersleague.com/es/firm/key-capital-chile/chile-2/fusiones-y-adquisiciones?subtopic=firmas-locales",
 };
 
 

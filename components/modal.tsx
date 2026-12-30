@@ -8,12 +8,15 @@ export function Modal({
   onCerrar,
   tituloId,
   cerrar,
+  discreto = false,
   children,
 }: {
   abierto: boolean;
   onCerrar: () => void;
   tituloId: string;
   cerrar: string;
+  /** X gris sin fondo, para ventanas más sobrias. */
+  discreto?: boolean;
   children: ReactNode;
 }) {
   const botonCerrar = useRef<HTMLButtonElement>(null);
@@ -52,7 +55,9 @@ export function Modal({
           type="button"
           onClick={onCerrar}
           aria-label={cerrar}
-          className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
+          className={`absolute flex size-9 items-center justify-center rounded-full transition-colors ${
+            discreto ? "top-2 right-2 text-muted hover:text-ink focus-visible:outline-1 focus-visible:outline-muted" : "top-4 right-4 bg-ink text-white hover:bg-brand"
+          }`}
         >
           ✕
         </button>

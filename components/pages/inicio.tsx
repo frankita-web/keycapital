@@ -29,12 +29,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
   return (
     <>
       <RankingPopup
-        categoria={ranking.categoria}
-        organizacion={ranking.organizacion}
-        anio={ranking.anio}
-        intro={t.rankingIntro}
-        detalle={ranking.detalle}
-        url={ranking.url}
+        ranking={ranking}
         accion={t.verRanking}
         cerrar={t.cerrar}
       />
@@ -67,7 +62,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
               <span className="font-display text-base leading-none">{ranking.categoria}</span>
               <span className="h-3.5 w-px bg-white/20" />
               <span className="text-white/70">
-                {ranking.organizacion} {ranking.anio}
+                {ranking.organizacion}<span className="hidden sm:inline"> · M&amp;A</span> {ranking.anio}
               </span>
               <span className="sr-only">{t.verRanking}</span>
               <span className="text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">

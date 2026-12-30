@@ -123,7 +123,10 @@ const ingles = {
   ranking: {
     categoria: "Highly recommended",
     detalle: "Investment banking · Mergers & acquisitions · Local firms · Chile",
-    url: "https://www.leadersleague.com/en/rankings/fusiones-y-adquisiciones-firmas-locales-banco-de-inversion-chile-2027",
+    area: "Investment banks · Chile",
+    especialidad: "Mergers & acquisitions",
+    segmento: "Local firms",
+    url: "https://www.leadersleague.com/en/firm/key-capital-chile/chile/mergers-acquisitions?subtopic=local-firms",
   },
   fuentes: { Prensa: "Press", "Hecho esencial": "Material fact" } as Record<string, string>,
   fechas: { "Dic 2025": "Dec 2025", "Dic 2016": "Dec 2016" } as Record<string, string>,

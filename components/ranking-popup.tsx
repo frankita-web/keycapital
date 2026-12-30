@@ -1,27 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Modal } from "@/components/modal";
+import type { ranking as datosRanking } from "@/lib/data";
 
 const CLAVE = "keycapital-popup-ranking-visto";
 
-/** Pop up del ranking: aparece al entrar a Inicio, una vez por visita. */
+/** Rojo de las páginas de ranking de Leaders League. */
+const ROJO = "#a81f24";
+
+/**
+ * Pop up del ranking: aparece al entrar a Inicio, una vez por visita.
+ * Muestra lo mismo que la página de Leaders League, pero solo la fila de KeyCapital.
+ */
 export function RankingPopup({
-  categoria,
-  organizacion,
-  anio,
-  intro,
-  detalle,
-  url,
+  ranking,
   accion,
   cerrar,
 }: {
-  categoria: string;
-  organizacion: string;
-  anio: number;
-  intro: string;
-  detalle: string;
-  url: string;
+  ranking: typeof datosRanking;
   accion: string;
   cerrar: string;
 }) {
@@ -48,25 +46,43 @@ export function RankingPopup({
   }, [abierto]);
 
   return (
-    <Modal abierto={abierto} onCerrar={cerrarPopup} tituloId="popup-ranking-titulo" cerrar={cerrar}>
-      <div className="flex flex-col justify-center px-8 py-14 text-center sm:px-12">
-          <p className="label text-brand">
-            {organizacion} · {anio}
+    <Modal abierto={abierto} onCerrar={cerrarPopup} tituloId="popup-ranking-titulo" cerrar={cerrar} discreto>
+      <div className="px-6 py-12 sm:px-10">
+        <Image
+          src="/leaders-league.svg"
+          alt={ranking.organizacion}
+          width={179}
+          height={57}
+          unoptimized
+          className="mx-auto h-auto w-40"
+        />
+        <div className="mt-6 text-center text-sm text-muted">
+          <p>{ranking.area}</p>
+          <p className="my-0.5 text-lg font-semibold text-ink">{ranking.especialidad}</p>
+          <p>
+            {ranking.segmento} · {ranking.anio}
           </p>
-          <h2 id="popup-ranking-titulo" className="mt-4 font-display text-4xl leading-tight text-balance">
-            {categoria}
-          </h2>
-          <p className="mt-4 leading-relaxed text-pretty text-muted">{intro}</p>
-          <p className="mt-3 text-sm leading-relaxed text-pretty text-muted">{detalle}</p>
+        </div>
+
+        <h2 id="popup-ranking-titulo" className="mt-7 rounded-full bg-[#e5e5e5] px-5 py-2.5 text-center font-semibold text-ink">
+          {ranking.categoria}
+        </h2>
+        <div className="mt-3 border-l-2 py-3 pl-5" style={{ borderColor: ROJO }}>
+          <p className="tracking-wide text-ink uppercase">{ranking.firma}</p>
+          <p className="text-sm text-muted">{ranking.persona}</p>
+        </div>
+
+        <p className="mt-7 text-center text-sm">
           <a
-            href={url}
+            href={ranking.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn mt-7 w-full bg-ink text-white hover:bg-brand"
+            className="text-ink underline underline-offset-4 transition-colors hover:text-brand"
           >
             {accion}
           </a>
-        </div>
+        </p>
+      </div>
     </Modal>
   );
 }
