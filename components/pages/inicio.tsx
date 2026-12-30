@@ -186,10 +186,10 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
           <div className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             {servicios.map((s) => (
               <Link key={s.id} href={rutaServicio(idioma, s.id)} className="group flex flex-col">
-                <div className="overflow-hidden">
+                <div className="overflow-clip">
                   <ArteBloques
                     id={s.id}
-                    className="aspect-[16/10] transition-transform duration-700 ease-out group-hover:scale-[1.04] sm:aspect-square"
+                    className="aspect-[16/10] group-hover:scale-[1.04] sm:aspect-square"
                   />
                 </div>
                 <h3 className="mt-7 font-display text-2xl leading-snug text-balance decoration-1 underline-offset-[6px] group-hover:underline">

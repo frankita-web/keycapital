@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { ServicioId } from "@/lib/data";
 
 type Bloque = {
@@ -17,12 +18,15 @@ const bronce = "var(--color-bronce)";
 
 /**
  * Composiciones de bloques en los colores de la marca, una por servicio.
+ * `columnas2` y `filas2` son las proporciones al pasar el mouse: los bloques se reacomodan (ver .arte en globals.css).
  * Primera versión hecha en código: se pueden reemplazar por imágenes diseñadas en Illustrator.
  */
-const COMPOSICIONES: Record<ServicioId, { columnas: string; filas: string; bloques: Bloque[] }> = {
+const COMPOSICIONES: Record<ServicioId, { columnas: string; filas: string; columnas2: string; filas2: string; bloques: Bloque[] }> = {
   venta: {
     columnas: "3fr 2fr",
     filas: "1fr 1fr",
+    columnas2: "2fr 3fr",
+    filas2: "3fr 2fr",
     bloques: [
       { area: "1 / 1 / 3 / 2", fondo: `linear-gradient(180deg, ${tinta} 0%, ${azul} 100%)` },
       { area: "1 / 2 / 2 / 3", fondo: `linear-gradient(135deg, ${celeste} 0%, ${azul} 100%)`, redondeado: true },
@@ -32,6 +36,8 @@ const COMPOSICIONES: Record<ServicioId, { columnas: string; filas: string; bloqu
   adquisiciones: {
     columnas: "1fr 1fr",
     filas: "2fr 3fr",
+    columnas2: "2fr 1fr",
+    filas2: "3fr 2fr",
     bloques: [
       { area: "1 / 1 / 2 / 3", fondo: `linear-gradient(90deg, ${tinta2} 0%, ${azul} 100%)` },
       { area: "2 / 1 / 3 / 2", fondo: `linear-gradient(160deg, ${arena} 0%, ${celeste} 100%)`, redondeado: true },
@@ -41,6 +47,8 @@ const COMPOSICIONES: Record<ServicioId, { columnas: string; filas: string; bloqu
   financiamiento: {
     columnas: "1fr 2fr 1fr",
     filas: "1fr",
+    columnas2: "1fr 1fr 2fr",
+    filas2: "1fr",
     bloques: [
       { area: "1 / 1 / 2 / 2", fondo: `linear-gradient(180deg, ${celeste} 0%, ${azul} 100%)` },
       { area: "1 / 2 / 2 / 3", fondo: `linear-gradient(0deg, ${tinta} 0%, ${tinta2} 60%, ${azul} 100%)`, redondeado: true },
@@ -50,6 +58,8 @@ const COMPOSICIONES: Record<ServicioId, { columnas: string; filas: string; bloqu
   valoraciones: {
     columnas: "2fr 1fr",
     filas: "2fr 1fr",
+    columnas2: "1fr 1fr",
+    filas2: "1fr 1fr",
     bloques: [
       { area: "1 / 1 / 2 / 2", fondo: `linear-gradient(135deg, ${tinta} 0%, ${azul} 100%)`, redondeado: true },
       { area: "1 / 2 / 3 / 3", fondo: `linear-gradient(180deg, ${bronce} 0%, ${arena} 100%)` },
@@ -63,8 +73,15 @@ export function ArteBloques({ id, className = "" }: { id: ServicioId; className?
   return (
     <div
       aria-hidden="true"
-      className={`grid ${className}`}
-      style={{ gridTemplateColumns: c.columnas, gridTemplateRows: c.filas }}
+      className={`arte grid ${className}`}
+      style={
+        {
+          "--columnas": c.columnas,
+          "--filas": c.filas,
+          "--columnas-2": c.columnas2,
+          "--filas-2": c.filas2,
+        } as CSSProperties
+      }
     >
       {c.bloques.map((b) => (
         <div

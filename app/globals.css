@@ -260,3 +260,62 @@ body {
     animation-range: entry 20% cover 45%;
   }
 }
+
+/* Luz que recorre la línea del país elegido en el mapa */
+@keyframes viaje {
+  from {
+    stroke-dashoffset: 0.12;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.viaje {
+  stroke-dasharray: 0.12 2;
+  stroke-linecap: round;
+  animation: viaje 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Bloques de cada servicio: al pasar el mouse cambian de proporción. En pantallas táctiles lo hacen con el scroll. */
+.arte {
+  grid-template-columns: var(--columnas);
+  grid-template-rows: var(--filas);
+  transition:
+    grid-template-columns 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    grid-template-rows 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s ease-out;
+}
+@media (hover: hover) {
+  .arte:hover,
+  .group:hover .arte {
+    grid-template-columns: var(--columnas-2);
+    grid-template-rows: var(--filas-2);
+  }
+}
+.group:focus-visible .arte {
+  grid-template-columns: var(--columnas-2);
+  grid-template-rows: var(--filas-2);
+}
+@keyframes reacomodar {
+  50% {
+    grid-template-columns: var(--columnas-2);
+    grid-template-rows: var(--filas-2);
+  }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .group .arte {
+      animation: reacomodar ease-in-out both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 85%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viaje {
+    display: none;
+  }
+  .arte {
+    transition: none;
+  }
+}
