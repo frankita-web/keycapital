@@ -21,7 +21,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
   const paginaEquipo = ruta(idioma, "equipo");
   const recientes = [...transacciones].sort((a, b) => b.anio - a.anio).slice(0, 6);
   const cifras = [
-    { valor: "+30", label: t.cifraAnios },
+    { valor: "+35", label: t.cifraAnios },
     { valor: "4", label: t.cifraContinentes },
     { valor: t.cifraDesde, label: t.cifraIndependiente },
   ];
