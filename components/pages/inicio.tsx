@@ -13,7 +13,7 @@ import { VideoFondo } from "@/components/video-fondo";
 import { contenido } from "@/lib/contenido";
 import { ruta, rutaQueHacemos, rutaServicio, textos, type Idioma } from "@/lib/i18n";
 
-/** Portada: header y cifras · experiencia · quiénes somos · qué hacemos · red internacional · contacto. */
+/** Portada: header y cifras · clientes · qué hacemos · transacciones · quiénes somos · red internacional · contacto. */
 export function InicioPage({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma].inicio;
   const { ranking, servicios, transacciones } = contenido(idioma);
@@ -22,6 +22,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
   const recientes = [...transacciones].sort((a, b) => b.anio - a.anio).slice(0, 6);
   const cifras = [
     { valor: "+35", label: t.cifraAnios },
+    { valor: "+60", label: t.cifraTransacciones },
     { valor: "4", label: t.cifraContinentes },
     { valor: t.cifraDesde, label: t.cifraIndependiente },
   ];
@@ -85,13 +86,13 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
         </div>
 
         <div className="entrada entrada-5 border-t border-white/10">
-          <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 px-6 md:grid-cols-3 md:gap-x-0 lg:px-10">
+          <dl className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] gap-x-6 px-6 md:grid-cols-[1fr_1fr_1fr_auto] md:gap-x-0 lg:px-10">
             {cifras.map((c, i) => (
               <div
                 key={c.label}
-                className={`py-6 md:px-8 md:py-4 md:first:pl-0 ${i > 0 ? "md:border-l md:border-white/10" : ""}`}
+                className={`py-6 md:px-8 md:py-4 md:first:pl-0 md:last:pr-0 ${i > 0 ? "md:border-l md:border-white/10" : ""}`}
               >
-                <dd className="cifra-dorada font-display text-5xl whitespace-nowrap tabular-nums lg:text-[4rem] lg:leading-none">
+                <dd className="cifra-dorada font-display text-4xl whitespace-nowrap sm:text-5xl tabular-nums lg:text-[4rem] lg:leading-none">
                   <Contador valor={c.valor} />
                 </dd>
                 <dt className="mt-2 text-sm text-white/55">{c.label}</dt>
@@ -119,55 +120,7 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
         </div>
       </section>
 
-      {/* Transacciones recientes (junto a los logos de clientes: la prueba primero) */}
-      <section data-menu={experiencia} className="border-t border-line bg-paper">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <Eyebrow>{t.experienciaEyebrow}</Eyebrow>
-              <h2 className="mt-4 font-display text-4xl leading-[1.1] text-balance md:text-5xl">{t.recientes}</h2>
-            </div>
-            <Link
-              href={experiencia}
-              aria-label={t.verTransacciones}
-              title={t.verTransacciones}
-              className="inline-flex w-fit text-ink transition-transform hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-brand"
-            >
-              <Flecha />
-            </Link>
-          </div>
-          <div className="mt-10 grid border-t border-l border-line md:grid-cols-2 lg:grid-cols-3">
-            {recientes.map((d) => (
-              <DealCard key={`${d.cliente}-${d.anio}`} deal={d} idioma={idioma} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quiénes somos: manifiesto */}
-      <section data-menu={paginaEquipo} className="border-t border-line">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <Etiqueta>{t.manifiestoEyebrow}</Etiqueta>
-          <h2 className="mt-5 max-w-5xl font-display text-4xl leading-[1.08] text-balance md:text-6xl">
-            {t.manifiestoTitulo}
-          </h2>
-          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:gap-10">
-            <p className="text-lg leading-relaxed text-pretty text-ink/80 lg:col-span-4 lg:col-start-5">
-              {t.manifiestoComo}
-            </p>
-            <div className="lg:col-span-4">
-              <p className="text-lg leading-relaxed text-pretty text-ink/80">
-                {t.manifiestoLogros}
-              </p>
-              <div className="mt-10">
-                <EnlaceRaya href={paginaEquipo}>{t.manifiestoEnlace}</EnlaceRaya>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Qué hacemos: frase, bajada y una tarjeta por servicio */}
+      {/* Qué hacemos: frase, bajada y una tarjeta por servicio (lo primero, después de los logos de clientes) */}
       <section
         id="que-hacemos"
         data-menu={rutaQueHacemos(idioma)}
@@ -197,6 +150,54 @@ export function InicioPage({ idioma }: { idioma: Idioma }) {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Transacciones recientes */}
+      <section data-menu={experiencia} className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <Eyebrow>{t.experienciaEyebrow}</Eyebrow>
+              <h2 className="mt-4 font-display text-4xl leading-[1.1] text-balance md:text-5xl">{t.recientes}</h2>
+            </div>
+            <Link
+              href={experiencia}
+              aria-label={t.verTransacciones}
+              title={t.verTransacciones}
+              className="inline-flex w-fit text-ink transition-transform hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-brand"
+            >
+              <Flecha />
+            </Link>
+          </div>
+          <div className="mt-10 grid border-t border-l border-line md:grid-cols-2 lg:grid-cols-3">
+            {recientes.map((d) => (
+              <DealCard key={`${d.cliente}-${d.anio}`} deal={d} idioma={idioma} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quiénes somos: manifiesto */}
+      <section data-menu={paginaEquipo} className="border-t border-line bg-paper">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+          <Etiqueta>{t.manifiestoEyebrow}</Etiqueta>
+          <h2 className="mt-5 max-w-5xl font-display text-4xl leading-[1.08] text-balance md:text-6xl">
+            {t.manifiestoTitulo}
+          </h2>
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:gap-10">
+            <p className="text-lg leading-relaxed text-pretty text-ink/80 lg:col-span-4 lg:col-start-5">
+              {t.manifiestoComo}
+            </p>
+            <div className="lg:col-span-4">
+              <p className="text-lg leading-relaxed text-pretty text-ink/80">
+                {t.manifiestoLogros}
+              </p>
+              <div className="mt-10">
+                <EnlaceRaya href={paginaEquipo}>{t.manifiestoEnlace}</EnlaceRaya>
+              </div>
+            </div>
           </div>
         </div>
       </section>

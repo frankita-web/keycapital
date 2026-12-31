@@ -240,7 +240,15 @@ body {
   display: inline-block;
 }
 
-/* Líneas del mapa de la red: se dibujan al llegar a la sección */
+/* Mapa de la red: se arma solo al llegar a la sección (data-armado, ver mapa-red.tsx) */
+@keyframes desplegar {
+  from {
+    clip-path: circle(0 at var(--ox) var(--oy));
+  }
+  to {
+    clip-path: circle(130px at var(--ox) var(--oy));
+  }
+}
 @keyframes dibujar {
   from {
     stroke-dashoffset: 1;
@@ -249,15 +257,40 @@ body {
     stroke-dashoffset: 0;
   }
 }
+@keyframes brotar {
+  from {
+    scale: 0;
+  }
+  60% {
+    scale: 1.8;
+  }
+  to {
+    scale: 1;
+  }
+}
 .trazo {
   stroke-dasharray: 1;
   stroke-linecap: round;
 }
-@supports (animation-timeline: view()) {
+.punto {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mapa[data-armado="espera"] > :is(.mapa-fondo, .trazo, .punto) {
+  visibility: hidden;
+}
+.mapa[data-armado="armando"] {
+  .mapa-fondo {
+    animation: desplegar 2.2s cubic-bezier(0.3, 0, 0.3, 1) backwards;
+  }
   .trazo {
-    animation: dibujar linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 45%;
+    animation: dibujar 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+  .punto {
+    animation: brotar 0.5s ease-out backwards;
+  }
+  .onda {
+    animation: onda 2.4s ease-out infinite backwards;
   }
 }
 
@@ -274,6 +307,28 @@ body {
   stroke-dasharray: 0.12 2;
   stroke-linecap: round;
   animation: viaje 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Ondas que salen de cada punto del mapa */
+@keyframes onda {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  5% {
+    transform: scale(0.4);
+    opacity: 0.6;
+  }
+  70%,
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.onda {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
 }
 
 /* Bloques de cada servicio: al pasar el mouse cambian de proporción. En pantallas táctiles lo hacen con el scroll. */
@@ -296,6 +351,19 @@ body {
   grid-template-columns: var(--columnas-2);
   grid-template-rows: var(--filas-2);
 }
+/* Los degradados de los bloques fluyen despacio, de ida y vuelta */
+@keyframes fluir {
+  from {
+    translate: var(--desde);
+  }
+  to {
+    translate: var(--hasta);
+  }
+}
+.degradado {
+  translate: var(--desde);
+  animation: fluir 8s ease-in-out infinite alternate;
+}
 @keyframes reacomodar {
   50% {
     grid-template-columns: var(--columnas-2);
@@ -312,8 +380,12 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .viaje {
+  .viaje,
+  .onda {
     display: none;
+  }
+  .degradado {
+    animation: none;
   }
   .arte {
     transition: none;
